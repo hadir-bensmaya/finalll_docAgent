@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #060913;
+    background-image:
+      radial-gradient(ellipse 65% 45% at 75% 8%, rgba(99, 102, 241, 0.16), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 15% 85%, rgba(56, 189, 248, 0.08), transparent 60%);
+    min-height: 100vh;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+.aether-panel {
+  background: linear-gradient(180deg, rgba(16, 22, 43, 0.92) 0%, rgba(10, 14, 29, 0.94) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.16);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.aether-panel-hover:hover {
+  border-color: rgba(139, 92, 246, 0.36);
+}
+
+/* Markdown styling for Structured Summary */
+.doc-markdown h1 {
+  @apply text-xl font-semibold text-white mb-3 pb-2 border-b border-indigo-500/20;
+}
+.doc-markdown h2 {
+  @apply text-base font-semibold text-indigo-300 mt-5 mb-2;
+}
+.doc-markdown h3 {
+  @apply text-sm font-semibold text-cyan-300 mt-3 mb-1;
+}
+.doc-markdown p {
+  @apply text-sm text-slate-300 leading-relaxed mb-2.5;
+}
+.doc-markdown ul {
+  @apply list-disc list-inside space-y-1 text-sm text-slate-300 mb-3;
+}
+.doc-markdown blockquote {
+  @apply border-l-2 border-indigo-500/60 bg-indigo-500/10 px-3 py-2 rounded-r-lg text-xs text-indigo-200 my-3;
+}
+.doc-markdown code {
+  @apply font-mono text-xs bg-slate-800/90 text-cyan-300 px-1.5 py-0.5 rounded border border-slate-700/60;
+}

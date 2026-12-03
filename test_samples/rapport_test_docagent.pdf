@@ -1,0 +1,72 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1016 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+16 TL
+/F1 14 Tf
+(Rapport Projet Nuit de l Info - Plateforme EcoCampus) Tj
+/F1 11 Tf
+T*
+T*
+(1. Contexte et Objectifs) Tj
+T*
+(La plateforme EcoCampus permet aux etudiants de suivre la consommation) Tj
+T*
+(energetique des batiments universitaires en temps reel.) Tj
+T*
+(Le lancement officiel de la version finale est prevu pour juin 2024.) Tj
+T*
+T*
+(2. Budget et Modele Economique) Tj
+T*
+(Le budget initial valide est de 12 000 EUR pour hebergement cloud.) Tj
+T*
+(L acces au service sera entierement gratuit pour toutes les universites.) Tj
+T*
+(Cependant, un abonnement payant obligatoire de 49 EUR par mois est) Tj
+T*
+(facture a chaque etablissement des le premier jour.) Tj
+T*
+T*
+(3. Calendrier et Responsabilites) Tj
+T*
+(Le deploiement complet est finalement planifie pour octobre 2026 avec) Tj
+T*
+(un budget total de 45 000 EUR.) Tj
+T*
+(Chef de projet technique : TODO.) Tj
+T*
+(Validation securite RGPD : [a completer].) Tj
+T*
+(Plusieurs fonctionnalites restent environ pretes bientot.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1406
+%%EOF
