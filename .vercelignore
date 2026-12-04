@@ -1,6 +1,8 @@
 # Never upload secrets or local environments with `vercel` (CLI deploys send local files).
 .env
+.env.*
 **/.env
+**/.env.*
 backend/.venv
 .venv
 frontend/node_modules
