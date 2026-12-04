@@ -25,3 +25,5 @@ backend/chroma_db/
 Thumbs.db
 .vscode/
 .idea/
+
+*.zip

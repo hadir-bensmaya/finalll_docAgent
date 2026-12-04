@@ -35,6 +35,54 @@ def _to_latin1_safe(text: str) -> str:
     return text.encode("latin-1", errors="replace").decode("latin-1")
 
 
+def _build_pdf(title: str, text: str) -> bytes:
+    """Génère le PDF avec fpdf2 (compatible avec les versions récentes)."""
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+
+    def write_block(content: str, height: float) -> None:
+        # Après chaque bloc, on revient à la marge gauche et on descend d'une ligne.
+        # Sans cela, le curseur reste à droite et le multi_cell suivant plante.
+        pdf.multi_cell(
+            0,
+            height,
+            _to_latin1_safe(content),
+            new_x="LMARGIN",
+            new_y="NEXT",
+        )
+
+    # Titre
+    pdf.set_font("Helvetica", "B", 15)
+    write_block(title, 8)
+    pdf.ln(3)
+
+    # Sous-titre
+    pdf.set_font("Helvetica", "", 10)
+    pdf.set_text_color(100, 116, 139)
+    write_block(f"Exporte par DocAgent - {datetime.now().strftime('%Y-%m-%d %H:%M')}", 6)
+    pdf.ln(4)
+    pdf.set_text_color(20, 24, 36)
+
+    # Contenu
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            pdf.ln(3)
+            continue
+        if stripped.startswith("#"):
+            clean_h = stripped.lstrip("# ").strip()
+            pdf.ln(2)
+            pdf.set_font("Helvetica", "B", 12)
+            write_block(clean_h, 7)
+            pdf.set_font("Helvetica", "", 10.5)
+        else:
+            pdf.set_font("Helvetica", "", 10.5)
+            write_block(stripped, 6)
+
+    return bytes(pdf.output())
+
+
 def export_document(payload: ExportRequest) -> tuple[bytes, str, str]:
     """
     Génère le document final dans le format demandé (md, json, docx, pdf).
@@ -97,32 +145,5 @@ def export_document(payload: ExportRequest) -> tuple[bytes, str, str]:
         )
 
     # PDF via fpdf2
-    pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.add_page()
-    pdf.set_font("Helvetica", "B", 15)
-    pdf.multi_cell(0, 8, _to_latin1_safe(title))
-    pdf.ln(3)
-    pdf.set_font("Helvetica", "", 10)
-    pdf.set_text_color(100, 116, 139)
-    pdf.cell(0, 6, _to_latin1_safe(f"Exporte par DocAgent - {datetime.now().strftime('%Y-%m-%d %H:%M')}"), ln=True)
-    pdf.ln(4)
-    pdf.set_text_color(20, 24, 36)
-
-    for line in payload.text.splitlines():
-        stripped = line.strip()
-        if not stripped:
-            pdf.ln(3)
-            continue
-        if stripped.startswith("#"):
-            clean_h = stripped.lstrip("# ").strip()
-            pdf.ln(2)
-            pdf.set_font("Helvetica", "B", 12)
-            pdf.multi_cell(0, 7, _to_latin1_safe(clean_h))
-            pdf.set_font("Helvetica", "", 10.5)
-        else:
-            pdf.set_font("Helvetica", "", 10.5)
-            pdf.multi_cell(0, 6, _to_latin1_safe(stripped))
-
-    pdf_bytes = bytes(pdf.output())
+    pdf_bytes = _build_pdf(title, payload.text)
     return pdf_bytes, "application/pdf", _safe_filename(title, "pdf")
