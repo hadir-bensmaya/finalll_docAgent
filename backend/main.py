@@ -36,6 +36,6 @@ async def root_health():
         "llm_provider": settings.active_provider,
         "modules": {
             "analysis": "ready",
-            "editor": "stub-ready-for-personne-2",
+            "editor": "ready",
         },
     }

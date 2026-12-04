@@ -30,8 +30,11 @@ interface AnalysisModuleProps {
   documentTitle: string;
   documentText: string;
   lastAnalysis: AnalysisResponse | null;
+  isAnalysisStale: boolean;
+  hasInitializedSample: boolean;
   providerLabel: string;
   triggerRunCounter: number;
+  onMarkSampleInitialized: () => void;
   onDocumentParsed: (parsed: ParseResponse) => void;
   onTitleChange: (title: string) => void;
   onTextChange: (text: string) => void;
@@ -45,8 +48,11 @@ export function AnalysisModule({
   documentTitle,
   documentText,
   lastAnalysis,
+  isAnalysisStale,
+  hasInitializedSample,
   providerLabel,
   triggerRunCounter,
+  onMarkSampleInitialized,
   onDocumentParsed,
   onTitleChange,
   onTextChange,
@@ -90,10 +96,11 @@ export function AnalysisModule({
     fetchSampleDocuments()
       .then((data) => {
         setSamples(data);
-        // Pré-charge le premier exemple au démarrage si le texte est encore vide
-        if (!urlText && !documentText.trim() && data.length > 0) {
+        // Pré-charge le premier exemple uniquement au premier démarrage
+        if (!hasInitializedSample && !urlText && !documentText.trim() && data.length > 0) {
           onTitleChange(data[0].title);
           onTextChange(data[0].text);
+          onMarkSampleInitialized();
         }
       })
       .catch(() => {
@@ -202,6 +209,22 @@ export function AnalysisModule({
         <div className="rounded-xl bg-rose-500/15 border border-rose-500/35 px-4 py-3 flex items-center gap-2.5 text-xs text-rose-200">
           <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
           <span>{errorMsg}</span>
+        </div>
+      )}
+
+      {isAnalysisStale && (
+        <div className="rounded-xl bg-amber-500/15 border border-amber-400/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+          <span>
+            Le contenu du document a été modifié. Relancez l&apos;analyse pour mettre à jour la synthèse et les alertes.
+          </span>
+          <button
+            type="button"
+            onClick={handleRunAnalysis}
+            disabled={isAnalyzing}
+            className="px-3 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 text-amber-100 font-semibold text-[11px]"
+          >
+            Actualiser l&apos;analyse
+          </button>
         </div>
       )}
 

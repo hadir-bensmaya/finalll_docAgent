@@ -243,9 +243,24 @@ export function DocumentUploader({
             </p>
           </div>
         </div>
-        <span className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 border border-white/10 text-slate-300 font-mono">
-          {wordCount} mots
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 border border-white/10 text-slate-300 font-mono">
+            {wordCount} mots
+          </span>
+          {text.trim().length > 0 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onTitleChange("Nouveau document");
+                onTextChange("");
+              }}
+              className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-rose-500/20 border border-white/10 hover:border-rose-400/35 text-slate-300 hover:text-rose-200 transition-colors"
+            >
+              Vider
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Metadata inputs */}

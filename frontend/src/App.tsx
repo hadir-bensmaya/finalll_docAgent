@@ -28,6 +28,8 @@ export function App() {
   const [documentTitle, setDocumentTitle] = useState("Document Nuit de l'Info");
   const [documentText, setDocumentText] = useState("");
   const [lastAnalysis, setLastAnalysis] = useState<AnalysisResponse | null>(null);
+  const [isAnalysisStale, setIsAnalysisStale] = useState(false);
+  const [hasInitializedSample, setHasInitializedSample] = useState(false);
   const [providerLabel, setProviderLabel] = useState("local-nlp");
   const [triggerRunCounter, setTriggerRunCounter] = useState(0);
 
@@ -41,11 +43,21 @@ export function App() {
     setDocumentId(parsed.document_id);
     setDocumentTitle(parsed.filename);
     setDocumentText(parsed.text);
+    setLastAnalysis(null);
+    setIsAnalysisStale(false);
+  };
+
+  const handleTextChange = (nextText: string) => {
+    setDocumentText(nextText);
+    if (lastAnalysis) {
+      setIsAnalysisStale(true);
+    }
   };
 
   const handleAnalysisComplete = (res: AnalysisResponse) => {
     setDocumentId(res.document_id);
     setLastAnalysis(res);
+    setIsAnalysisStale(false);
   };
 
   const navItems: {
@@ -221,7 +233,7 @@ export function App() {
               documentTitle={documentTitle}
               documentText={documentText}
               lastAnalysis={lastAnalysis}
-              onTextChange={setDocumentText}
+              onTextChange={handleTextChange}
             />
           ) : (
             <AnalysisModule
@@ -231,11 +243,14 @@ export function App() {
               documentTitle={documentTitle}
               documentText={documentText}
               lastAnalysis={lastAnalysis}
+              isAnalysisStale={isAnalysisStale}
+              hasInitializedSample={hasInitializedSample}
               providerLabel={providerLabel}
               triggerRunCounter={triggerRunCounter}
+              onMarkSampleInitialized={() => setHasInitializedSample(true)}
               onDocumentParsed={handleDocumentParsed}
               onTitleChange={setDocumentTitle}
-              onTextChange={setDocumentText}
+              onTextChange={handleTextChange}
               onAnalysisComplete={handleAnalysisComplete}
             />
           )}

@@ -47,6 +47,12 @@ export function EditorModule({
   const [appliedCount, setAppliedCount] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  // Réinitialise les diffs en attente si on change de document
+  useEffect(() => {
+    setPendingEdits([]);
+    setAppliedCount(0);
+  }, [documentId]);
+
   // Auto-indexation RAG dès l'ouverture ou changement de texte
   useEffect(() => {
     if (!documentText.trim()) return;
